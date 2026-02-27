@@ -1,8 +1,8 @@
 NAME	=	push_swap
 CC		=	cc
-CFLAGS	=	-Wall -Wextra -Werror
+CFLAGS	=	-Wall -Wextra -Werror -g
 
-SRC		=	test.c
+SRC		=	main.c
 
 OBJ		=	$(SRC:.c=.o)
 HEADER	=	push_swap.h
