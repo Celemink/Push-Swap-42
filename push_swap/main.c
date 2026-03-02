@@ -6,24 +6,101 @@
 /*   By: lodazzan <lodazzan@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/23 16:42:57 by lodazzan          #+#    #+#             */
-/*   Updated: 2026/02/27 18:51:35 by lodazzan         ###   ########.fr       */
+/*   Updated: 2026/03/02 20:22:24 by lodazzan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include "libft.h"
 
-/* int	check_repeated_nums(char **str) //esto no vale, tengo que convertirlo a numeros (check libreta)
+t_list	*ft_lstlast(t_list *lst)
+{
+	t_list	*tmp;
+
+	if (!lst)
+		return (NULL);
+	tmp = lst;
+	while (tmp -> next != NULL)
+		tmp = tmp -> next;
+	return (tmp);
+}
+
+t_list*	create_lst_atoi(char **str)
 {
 	int	i;
-	int	j;
-	int	sample;
-
+	t_list	*list;
+	
 	i = 0;
-	j = 0;
+	list = NULL;
 	while (str[i])
 	{
-		sample = str[i][j]; //guardo info
+		ft_lstadd_back(&list, ft_lstnew(ft_atoi(str[i])));
+		i++;
+	}
+	return (list);
+}
+
+void	ft_lstadd_back(t_list **lst, t_list *new)
+{
+	t_list	*last;
+
+	if (!new || !lst)
+		return ;
+	if (*lst == NULL)
+		*lst = new;
+	else
+	{
+		last = ft_lstlast(*lst);
+		last -> next = new;
+	}
+}
+
+t_list	*ft_lstnew(int content)
+{
+	t_list	*new;
+
+	new = malloc(sizeof (t_list));
+	if (!new)
+		return (NULL);
+	new -> content = content;
+	new -> next = NULL;
+	return (new);
+}
+
+int	ft_atoi(const char *str)
+{
+	int	i;
+	int	sign;
+	int	n;
+
+	i = 0;
+	n = 0;
+	sign = 1;
+	while ((str[i] == ' ') || (str[i] >= 9 && str[i] <= 13))
+		i++;
+	if ((str[i] == '-') || (str[i] == '+'))
+	{
+		if (str[i] == '-')
+			sign = sign * -1;
+		i++;
+	}
+	while (str[i] >= '0' && str[i] <= '9')
+	{
+		n = (n * 10) + (str[i] - '0');
+		i++;
+	}
+	return (n * sign);
+}
+
+int	check_repeated_nums(t_list *str)
+{
+	int	sample;
+	t_list	*aux;
+	
+	sample = 0;
+	aux = str;
+	/* while (str[i])
+	{
+		sample = str[i][j];
 		j++;
 		while(str[i][j] != sample)
 			j++;	
@@ -33,9 +110,24 @@
 			return (1);
 		}
 		i++;
+	} */
+	while (str != NULL && str -> next != NULL)
+	{
+		sample = str -> content;
+		aux = aux -> next;
+		while (aux -> content != sample && aux != NULL) 
+		{
+			aux = aux -> next;
+		}
+		if (aux -> content == sample)
+		{
+			write(2, "Error\n", 6);
+			return (1);
+		}
+		str = str -> next;
 	}
 	return (0);
-} */
+}
 
 int	check_input(char **str)
 {
@@ -202,12 +294,10 @@ int	main(void)
 	s = ft_split(a, ' ');
 	if (check_input(s) == 1)
 		return (1);
-	if (check_repeated_nums(s) == 1)
-	{
+	t_list *list = create_lst_atoi(s);
+	if (check_repeated_nums(list) == 1)
 		return (1);
-	}
-	i = 0;
-	while (s[i])
+	/*while (s[i])
 	{
 		j = 0;
 		while (s[i][j])
@@ -217,7 +307,15 @@ int	main(void)
 		}
 		i++;
 		printf("\n");
+	}*/
+
+	/*
+	while(list)
+	{
+		printf("%d\n", list->content);
+		list = list->next;
 	}
+	*/
 	// printf("%d", ft_count_words("lorem ipsum dolor", ' '));
 	// char **s = NULL;
 	return (0);
