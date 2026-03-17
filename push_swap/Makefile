@@ -2,7 +2,10 @@ NAME	=	push_swap
 CC		=	cc
 CFLAGS	=	-Wall -Wextra -Werror -g
 
-SRC		=	main.c
+SRC		=	main.c \
+			operations.c \
+			libft_utils.c \
+			list_utils.c
 
 OBJ		=	$(SRC:.c=.o)
 HEADER	=	push_swap.h
