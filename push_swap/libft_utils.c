@@ -6,7 +6,7 @@
 /*   By: lodazzan <lodazzan@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/12 19:25:55 by lodazzan          #+#    #+#             */
-/*   Updated: 2026/03/12 19:32:29 by lodazzan         ###   ########.fr       */
+/*   Updated: 2026/03/18 20:04:33 by lodazzan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -166,4 +166,3 @@ char	**ft_split(char const *s, char c)
 		return (NULL);
 	return (array);
 }
-

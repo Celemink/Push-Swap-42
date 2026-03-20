@@ -1,0 +1,41 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   print_utils.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lodazzan <lodazzan@student.42malaga.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/03/18 19:45:38 by lodazzan          #+#    #+#             */
+/*   Updated: 2026/03/18 19:56:51 by lodazzan         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+#include "ft_printf/ft_printf.h"
+
+void	print_list(t_list *a)
+{
+	while (a != NULL)
+	{
+		ft_printf("%d\n", a -> content);
+		a = a -> next;
+	}
+}
+
+void	print_index(t_list *a)
+{
+	while (a != NULL)
+	{
+		ft_printf("%d\n", a -> index);
+		a = a -> next;
+	}
+}
+
+void	print_ideal_pos(t_list *a)
+{
+	while (a != NULL)
+	{
+		ft_printf("%d\n", a -> ideal_pos);
+		a = a -> next;
+	}
+}
